@@ -28,7 +28,7 @@ const CONTACT = {
   phone: "+254 735 159 159",
   phoneHref: "tel:+254735159159",
   whatsappHref: "https://wa.me/254735159159?text=Hello%21%20I%27m%20interested%20in%20your%20services.",
-  email: "info@primeedgeai.com",
+  email: "info@primeedgeai.net",
   hours: "Mon–Fri, 8am–6pm EAT",
   formEndpoint: "https://primeedgeai.app.n8n.cloud/webhook/contact",
 };
