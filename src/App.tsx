@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import IntakeFlow from "./Intake";
 
 /* ─────────────────────────────────────────
    IMAGES
@@ -20,17 +21,13 @@ const SECONDARY_COLOR = "#C9A84C";
 
 /* ─────────────────────────────────────────
    SINGLE SOURCE OF TRUTH FOR CONTACT INFO
-   (fixes the mismatched UK/Kenya numbers)
-   Replace with your real, verified details.
 ───────────────────────────────────────── */
 const CONTACT = {
-  location: "Nairobi, Kenya",
-  phone: "+254 735 159 159",
-  phoneHref: "tel:+254735159159",
-  whatsappHref: "https://wa.me/254735159159?text=Hello%21%20I%27m%20interested%20in%20your%20services.",
+  phone: "+44 7873 625 238",
+  phoneHref: "tel:+447873625238",
+  // WhatsApp Business short link: opens the business chat without showing the number.
+  whatsappHref: "https://wa.me/message/CA5SHVHTU6ZCB1",
   email: "info@primeedgeai.net",
-  hours: "Mon–Fri, 8am–6pm EAT",
-  formEndpoint: "https://primeedgeai.app.n8n.cloud/webhook/contact",
 };
 
 function openContactSession(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -964,22 +961,11 @@ function FAQ() {
 
 /* ─────────────────────────────────────────
    CONTACT
-   Now a real controlled form with loading /
-   success / error states, submitting to
-   CONTACT.formEndpoint instead of a fake timer.
+   "Book a Free Consultation" opens a one-question-at-a-time
+   intake (src/Intake.tsx) that ends on the Calendly booking page.
 ───────────────────────────────────────── */
-type FormState = "idle" | "sending" | "sent" | "error";
-
 function Contact() {
   const [isOpen, setIsOpen] = useState(false);
-  const [status, setStatus] = useState<FormState>("idle");
-  const [fields, setFields] = useState({
-    firstName: "", lastName: "", email: "", service: "", message: "",
-  });
-
-  const update = (key: keyof typeof fields) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => setFields(f => ({ ...f, [key]: e.target.value }));
 
   useEffect(() => {
     const open = () => setIsOpen(true);
@@ -998,29 +984,6 @@ function Contact() {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!fields.firstName || !fields.email || !fields.message) {
-      setStatus("error");
-      return;
-    }
-    setStatus("sending");
-    try {
-      const res = await fetch(CONTACT.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(fields),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("sent");
-      setFields({ firstName: "", lastName: "", email: "", service: "", message: "" });
-    } catch {
-      setStatus("error");
-    }
-  }
-
-  const inputCls = "w-full bg-[#13131f] border border-white/[.07] text-[#F0F0F8] text-[.87rem] font-sans-pe font-light px-4 py-[13px] outline-none transition-colors duration-200 placeholder:text-white/25";
 
   return (
     <section id="contact" className="bg-[#020306] px-6 md:px-12 py-28">
@@ -1050,7 +1013,7 @@ function Contact() {
             <div className="bg-[#080810] border border-white/[.07] p-8 md:p-12">
               <span className="block font-sans-pe font-medium text-[#C9A84C] text-[.62rem] tracking-[.16em] uppercase mb-4">Start a conversation</span>
               <h3 className="font-serif font-light text-[#F0F0F8] text-[1.8rem] leading-[1.15] mb-4">Tell us where you want an edge.</h3>
-              <p className="font-sans-pe font-light text-white/50 text-[.85rem] leading-[1.8] mb-8">Share a little about your goals and we will get back to you with a useful next step.</p>
+              <p className="font-sans-pe font-light text-white/50 text-[.85rem] leading-[1.8] mb-8">A few quick questions, one at a time, then pick a time for a free 30-minute call.</p>
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
@@ -1079,79 +1042,7 @@ function Contact() {
             style={{ borderRadius: "18px", boxShadow: "0 30px 120px rgba(0,0,0,.65)" }}
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-6 px-6 py-6 md:px-10 border-b border-white/[.07]">
-              <div>
-                <Kicker>Get In Touch</Kicker>
-                <h3 id="contact-dialog-title" className="font-serif font-light text-[#F0F0F8] text-[2rem] leading-[1.1]">Let's make it practical.</h3>
-              </div>
-              <button type="button" onClick={() => setIsOpen(false)} className="text-white/45 hover:text-white bg-transparent border-none cursor-pointer text-2xl leading-none" aria-label="Close contact form">×</button>
-            </div>
-            <form className="p-6 md:p-10" onSubmit={handleSubmit} noValidate>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-[22px]">
-                <div>
-                  <label className="block font-sans-pe font-medium text-white/45 text-[.6rem] tracking-[.16em] uppercase mb-2">First Name</label>
-                  <input type="text" placeholder="John" className={inputCls} style={{ borderRadius: "4px" }}
-                         value={fields.firstName} onChange={update("firstName")} required />
-                </div>
-                <div>
-                  <label className="block font-sans-pe font-medium text-white/45 text-[.6rem] tracking-[.16em] uppercase mb-2">Last Name</label>
-                  <input type="text" placeholder="Doe" className={inputCls} style={{ borderRadius: "4px" }}
-                         value={fields.lastName} onChange={update("lastName")} />
-                </div>
-              </div>
-              <div className="mb-[22px]">
-                <label className="block font-sans-pe font-medium text-white/45 text-[.6rem] tracking-[.16em] uppercase mb-2">Email Address</label>
-                <input type="email" placeholder="john@company.com" className={inputCls} style={{ borderRadius: "4px" }}
-                       value={fields.email} onChange={update("email")} required />
-              </div>
-              <div className="mb-[22px]">
-                <label className="block font-sans-pe font-medium text-white/45 text-[.6rem] tracking-[.16em] uppercase mb-2">Service Interest</label>
-                <select className={`${inputCls} appearance-none`} style={{ borderRadius: "4px" }}
-                        value={fields.service} onChange={update("service")}>
-                  <option value="">Select a service...</option>
-                  <option>AI Education &amp; Training</option>
-                  <option>AI Implementation Consulting</option>
-                  <option>AI Automation</option>
-                  <option>Custom AI SaaS</option>
-                  <option>Website Creation</option>
-                  <option>Data Analytics</option>
-                  <option>Multiple Services</option>
-                </select>
-              </div>
-              <div className="mb-[22px]">
-                <label className="block font-sans-pe font-medium text-white/45 text-[.6rem] tracking-[.16em] uppercase mb-2">Message</label>
-                <textarea
-                  placeholder="Tell us about your project or challenge..."
-                  className={inputCls}
-                  style={{ borderRadius: "4px", minHeight: 120, resize: "vertical" }}
-                  value={fields.message} onChange={update("message")} required
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="btn-accent w-full py-[15px] font-sans-pe font-medium text-white text-[.75rem] tracking-[.14em] uppercase border-none transition-all duration-200 mt-2"
-                style={{
-                  background: status === "sent" ? "#1a7a3c" : status === "error" ? "#8a2f2f" : "#6B8CFF",
-                  borderRadius: "4px",
-                  cursor: status === "sending" ? "wait" : "pointer",
-                  opacity: status === "sending" ? 0.75 : 1,
-                }}
-              >
-                {status === "sending" && "Sending…"}
-                {status === "sent" && "Message Sent — We'll Reply Soon"}
-                {status === "error" && "Couldn't Send — Try Again"}
-                {status === "idle" && "Send Message"}
-              </button>
-
-              {status === "error" && (
-                <p className="mt-3 font-sans-pe text-[.75rem] text-red-300/80">
-                  Please fill in your name, email, and message, or try again in a moment.
-                  You can also reach us directly on WhatsApp or by email above.
-                </p>
-              )}
-            </form>
+            <IntakeFlow onClose={() => setIsOpen(false)} />
           </div>
         </div>
       )}
