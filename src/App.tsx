@@ -1195,7 +1195,9 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  const service = ALL_SERVICES.find(item => servicePath(item.id) === path);
+  // "/ai-automation/" (trailing slash) is the same page as "/ai-automation".
+  const page = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  const service = ALL_SERVICES.find(item => servicePath(item.id) === page);
 
   return (
     <div
