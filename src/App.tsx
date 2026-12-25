@@ -802,17 +802,15 @@ function Process() {
 }
 
 /* ─────────────────────────────────────────
-   PROOF — quantified, honestly-framed example
-   of what an engagement looks like in practice.
-   Replace the illustrative figures below with
-   real client results as soon as you have them
-   signed off to share.
+   EXAMPLE — a typical workflow, described as an
+   example. Only add client stories or figures here
+   once a real client has approved them in writing.
 ───────────────────────────────────────── */
-function Proof() {
-  const metrics = [
-    { value: "18 hrs/wk", label: "Manual invoice work removed" },
-    { value: "< 24 hrs",  label: "New-lead response time, from days" },
-    { value: "0", label: "Missed follow-ups since go-live" },
+function ExampleWorkflow() {
+  const steps = [
+    { title: "Read",  desc: "Incoming orders are picked up and their details extracted." },
+    { title: "Check", desc: "Each order is compared with your inventory." },
+    { title: "Route", desc: "Anything unusual goes to a person to decide." },
   ];
 
   return (
@@ -829,27 +827,26 @@ function Proof() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-14 items-start">
           <Reveal delay={0.05}>
             <p className="font-sans-pe font-light text-white/60 text-[.92rem] leading-[1.9] mb-6" style={{ maxWidth: 560 }}>
-              A mid-size distribution client came to us with an ops team spending most of
-              their week on invoice entry, lead follow-up, and status updates across three
-              disconnected tools. We mapped the workflow, built a system that reads incoming
-              orders, reconciles them against inventory, and routes exceptions to a human —
-              and trained the team to adjust the rules themselves.
+              Picture a distribution business where the ops team retypes orders, chases
+              leads, and copies status updates between tools that don't talk to each other.
+              We would map that workflow, then build a system that handles the routine steps
+              inside the tools the team already uses — and train them to adjust the rules
+              themselves.
             </p>
             <p className="font-sans-pe font-light text-white/40 text-[.75rem] leading-[1.8] italic">
-              Illustrative example based on a representative engagement — client name withheld by request.
-              Ask us for reference calls with current clients during your audit.
+              An example of the kind of system we build, not a client case study.
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="flex flex-col gap-px bg-white/[.07] border border-white/[.07]">
-              {metrics.map(m => (
-                <div key={m.label} className="bg-[#080810] p-7">
+              {steps.map(step => (
+                <div key={step.title} className="bg-[#080810] p-7">
                   <div className="font-brand text-[#C9A84C] text-[1.6rem] font-semibold tracking-[-.02em] mb-1">
-                    {m.value}
+                    {step.title}
                   </div>
                   <div className="font-sans-pe text-white/45 text-[.78rem] leading-[1.5]">
-                    {m.label}
+                    {step.desc}
                   </div>
                 </div>
               ))}
@@ -1115,10 +1112,6 @@ function Footer() {
           <p className="font-sans-pe font-light text-white/35 text-[.71rem] tracking-[.04em]">
             © {new Date().getFullYear()} Prime Edge AI Limited. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <a href="#" className="footer-link font-sans-pe font-light text-white/40 text-[.71rem] no-underline transition-colors duration-200">Privacy Policy</a>
-            <a href="#" className="footer-link font-sans-pe font-light text-white/40 text-[.71rem] no-underline transition-colors duration-200">Terms of Service</a>
-          </div>
         </div>
       </div>
     </footer>
@@ -1213,7 +1206,7 @@ export default function App() {
           <About />
           <Services />
           <Process />
-          <Proof />
+          <ExampleWorkflow />
           <Divider />
           <FAQ />
           <Contact />
